@@ -1,0 +1,15 @@
+---
+import BaseHead from '../components/BaseHead.astro'; import Header from '../components/Header.astro'; import Footer from '../components/Footer.astro';
+const mapUrl = 'https://www.google.com/maps/search/?api=1&query=Plot+No.+72%2C+Peth+Road%2C+Ashwamedha+Nagar%2C+Near+Ekvira+Medical%2C+Nashik%2C+Maharashtra+422004';
+---
+<!doctype html><html lang="en"><head><BaseHead title="Contact Us | THE PRIME BAZAR" description="Contact THE PRIME BAZAR and its operator PRIME COMMERCE in Nashik, Maharashtra. Call, email, or send us a message." /></head><body><Header /><main class="page-main"><section class="page-hero wrap"><p class="eyebrow">Contact</p><h1>We'd be glad<br /><span>to hear from you.</span></h1><p>Reach out to PRIME COMMERCE for business enquiries and customer support.</p></section><section class="contact-layout wrap"><div class="contact-details"><p class="eyebrow">Business information</p><h2>THE PRIME BAZAR</h2><p class="muted">Operated by PRIME COMMERCE</p><div class="contact-item"><span class="detail-icon">⌖</span><div><strong>Business address</strong><p>Plot No. 72, Peth Road, Ashwamedha Nagar,<br />Near Ekvira Medical, Nashik, Maharashtra – 422004, India.</p><a href={mapUrl} target="_blank" rel="noreferrer">View location on Google Maps ↗</a></div></div><div class="contact-item"><span class="detail-icon">↗</span><div><strong>Phone</strong><a href="tel:+917666617213">+91 7666617213</a></div></div><div class="contact-item"><span class="detail-icon">✉</span><div><strong>Email</strong><a href="mailto:primecommerceindia@gmail.com">primecommerceindia@gmail.com</a></div></div><div class="contact-item"><span class="detail-icon">◎</span><div><strong>Website</strong><a href="https://www.theprimebazar.in/">www.theprimebazar.in</a></div></div></div><form class="contact-form" id="contact-form"><p class="eyebrow">Send us a message</p><h2>How can we help?</h2><label for="name">Name</label><input id="name" name="name" autocomplete="name" required /><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required /><label for="subject">Subject</label><input id="subject" name="subject" required /><label for="message">Message</label><textarea id="message" name="message" rows="5" required></textarea><button class="button button-primary" type="submit">Prepare email <span aria-hidden="true">→</span></button><p class="form-note" id="form-note">Your email app will open with your message ready to send. This form does not submit data to a server.</p></form></section></main><Footer /><script>
+	const form = document.querySelector<HTMLFormElement>('#contact-form');
+	form?.addEventListener('submit', (event) => {
+		event.preventDefault();
+		if (!form.reportValidity()) return;
+		const values = new FormData(form);
+		const subject = encodeURIComponent(String(values.get('subject')));
+		const body = encodeURIComponent(`Name: ${values.get('name')}\nEmail: ${values.get('email')}\n\n${values.get('message')}`);
+		window.location.href = `mailto:primecommerceindia@gmail.com?subject=${subject}&body=${body}`;
+	});
+</script></body></html>
